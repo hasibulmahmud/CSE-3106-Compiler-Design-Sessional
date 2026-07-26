@@ -1,0 +1,4 @@
+intx=123;
+floaty=45.67;
+if(x+y>100)
+printf("%d",789);
