@@ -1,4 +1,8 @@
 int x = 123;
 float y = 45.67;
-if (x + y > 100)
+if (x + y > 100){
     printf("%d", 789);
+}
+int a;
+int b ;
+int sum
