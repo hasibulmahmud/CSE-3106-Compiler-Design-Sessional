@@ -10,7 +10,7 @@ int main()
 
   if (!fin)
   {
-    cout << "Error: Cannot open input.cpp" << endl;
+    cout << "Error: Cannot open input.txt" << endl;
     return 1;
   }
 

@@ -2,36 +2,40 @@
 #include <string>
 using namespace std;
 
-bool checkGrammar(string str) {
+bool checkGrammar(string str)
+{
     int i = 0;
-    int j = str.length() - 1;
+    int n = str.length();
 
-    while (i < j) {
-        if (str[i] == 'a' && str[j] == 'b') {
-            i++;
-            j--;
-        } else {
-            return false;
-        }
-    }
+    // At least one 'a'
+    while (i < n && str[i] == 'a')
+        i++;
 
-    // Valid only if all characters are matched
-    if (i > j)
-        return true;
+    if (i == 0)
+        return false;
 
-    return false;
+    // At least one 'b'
+    int j = i;
+    while (j < n && str[j] == 'b')
+        j++;
+
+    if (j == i)
+        return false;
+
+    // No extra characters
+    return (j == n);
 }
 
-int main() {
+int main()
+{
     string str;
-
-    cout << "Enter a string: ";
+    cout << "Enter string: ";
     cin >> str;
 
     if (checkGrammar(str))
-        cout << "String belongs to the grammar." << endl;
+        cout << "String belongs to the grammar.";
     else
-        cout << "String does NOT belong to the grammar." << endl;
+        cout << "String does NOT belong to the grammar.";
 
     return 0;
 }

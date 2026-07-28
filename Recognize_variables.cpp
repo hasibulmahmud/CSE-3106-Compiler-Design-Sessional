@@ -6,25 +6,28 @@
 using namespace std;
 
 // Check data types
-bool isDataType(string str) {
+bool isDataType(string str)
+{
     string types[] = {
-        "int","float","double","char","bool","long",
-        "short","string"
-    };
+        "int", "float", "double", "char", "bool", "long",
+        "short", "string"};
 
     int n = sizeof(types) / sizeof(types[0]);
 
-    for (int i = 0; i < n; i++) {
+    for (int i = 0; i < n; i++)
+    {
         if (str == types[i])
             return true;
     }
     return false;
 }
 
-int main() {
+int main()
+{
     ifstream fin("Input.txt");
 
-    if (!fin) {
+    if (!fin)
+    {
         cout << "Cannot open Input.txt" << endl;
         return 1;
     }
@@ -35,18 +38,22 @@ int main() {
 
     char ch;
 
-    while (fin.get(ch)) {
+    while (fin.get(ch))
+    {
 
-        if (isalnum(ch) || ch == '_') {
+        if (isalnum(ch) || ch == '_')
+        {
             token = ch;
 
             while (fin.get(ch) && (isalnum(ch) || ch == '_'))
                 token += ch;
 
-            if (isDataType(token)) {
+            if (isDataType(token))
+            {
                 expectVariable = true;
             }
-            else if (expectVariable) {
+            else if (expectVariable)
+            {
 
                 // Ignore function names
                 while (isspace(ch))
@@ -57,15 +64,19 @@ int main() {
                     variables.insert(token);
 
                 // Continue if multiple variables are declared
-                while (ch != ';' && fin) {
+                while (ch != ';' && fin)
+                {
 
-                    if (ch == ',') {
+                    if (ch == ',')
+                    {
 
-                        while (fin.get(ch) && isspace(ch));
+                        while (fin.get(ch) && isspace(ch))
+                            ;
 
                         string var = "";
 
-                        if (isalpha(ch) || ch == '_') {
+                        if (isalpha(ch) || ch == '_')
+                        {
 
                             var += ch;
 
@@ -93,7 +104,8 @@ int main() {
 
     cout << "Variables Found:\n\n";
 
-    for (string v : variables) {
+    for (string v : variables)
+    {
         cout << "Token : IDENTIFIER\tAttribute Value : " << v << endl;
     }
 

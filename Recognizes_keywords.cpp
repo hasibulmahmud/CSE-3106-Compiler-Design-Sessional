@@ -25,7 +25,7 @@ bool isKeyword(string str) {
 }
 
 int main() {
-    ifstream fin("input.cpp");
+    ifstream fin("Input.cpp");
 
     if (!fin) {
         cout << "Cannot open input.cpp" << endl;
